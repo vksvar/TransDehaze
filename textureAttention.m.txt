@@ -1,0 +1,12 @@
+function layers = textureAttention(numFilters)
+
+layers = [
+    globalAveragePooling2dLayer('Name','gap')
+    fullyConnectedLayer(numFilters/4,'Name','ta_fc1')
+    reluLayer('Name','ta_relu')
+    fullyConnectedLayer(numFilters,'Name','ta_fc2')
+    sigmoidLayer('Name','ta_sigmoid')
+    multiplicationLayer(2,'Name','ta_scale')
+];
+
+end
